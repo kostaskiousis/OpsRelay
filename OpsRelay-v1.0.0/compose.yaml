@@ -1,0 +1,12 @@
+services:
+  opsrelay:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OPSRELAY_DB: /app/data/opsrelay.db
+      OPSRELAY_DEMO: "1"
+    volumes:
+      - opsrelay_data:/app/data
+volumes:
+  opsrelay_data:
